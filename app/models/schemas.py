@@ -21,6 +21,13 @@ class GiftList(BaseModel):
     owner: Optional[str] = None
     created_at: datetime
     
+    class ConfigDict:
+        # pydantic v1:
+        orm_mode = True
+        # pydantic v2:
+        # from_attributes = True
+
+         
     
 # ---------- Gift Item schemas ---------- 
 
@@ -40,6 +47,10 @@ class GiftItem(BaseModel):
     notes: Optional[str] = None
     purchased: bool
     created_at: datetime
+    class ConfigDict:
+        orm_mode = True
+        # from_attributes = True
+
 
 
 # ---------- Combined / response schemas ----------
@@ -55,3 +66,7 @@ class ListDetail(BaseModel):
     list: GiftList
     items: List[GiftItem]
     stats: ListStats
+    
+    class ConfigDict:
+        orm_mode = True
+        # from_attributes = True

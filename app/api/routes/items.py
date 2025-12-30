@@ -3,12 +3,27 @@
 from fastapi import APIRouter, HTTPException
 from uuid import UUID
 
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from app.db.session import SessionLocal
+
 from app.models.schemas import GiftItemCreate, GiftItem
 from app.services import items_services
 
 router = APIRouter(prefix="/items", tags=["items"])
 
 
+# router = APIRouter(prefix="/lists", tags=["lists"])
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+        
+        
 @router.post("/lists/{list_id}", response_model=GiftItem, status_code=201)
 def add_item(list_id: UUID, payload: GiftItemCreate):
     """

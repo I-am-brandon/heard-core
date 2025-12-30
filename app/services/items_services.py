@@ -4,15 +4,21 @@ from uuid import uuid4, UUID
 from datetime import datetime
 
 from app.models.schemas import GiftItemCreate, GiftItem
-from app.db.memory import lists_db, items_db
+# from app.db.memory import lists_db, items_db
 
 from uuid import uuid4, UUID
 from datetime import datetime
 
 from app.models.schemas import GiftItemCreate, GiftItem
-from app.db.memory import lists_db, items_db
+# from app.db.memory import lists_db, items_db
 
 from datetime import datetime, UTC
+
+from sqlalchemy.orm import Session
+
+# from uuid import UUID
+from app.db import db_models
+from app.models.schemas import GiftListCreate, ListDetail, ListStats
 
 
 
